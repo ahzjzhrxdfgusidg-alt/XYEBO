@@ -21,7 +21,10 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - uses: android-actions/setup-android@v3
+      - name: Set up Android SDK path
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > project/local.properties
+          cat project/local.properties
 
       - name: Build APK
         working-directory: project
