@@ -23,14 +23,14 @@ jobs:
 
       - name: Set up Android SDK path
         run: |
-          echo "sdk.dir=$ANDROID_HOME" > project/local.properties
-          cat project/local.properties
+          echo "sdk.dir=$ANDROID_HOME" > project/S2Vision-main/local.properties
+          cat project/S2Vision-main/local.properties
 
       - name: Build APK
-        working-directory: project
+        working-directory: project/S2Vision-main
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: S2Vision-apk
-          path: project/app/build/outputs/apk/debug/*.apk
+          path: project/S2Vision-main/app/build/outputs/apk/debug/*.apk
